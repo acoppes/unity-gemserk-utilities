@@ -211,6 +211,23 @@ namespace Game.Components
         {
             return actions.ContainsKey(buttonName);
         }
+
+        public void ResetAllActions()
+        {
+            foreach (var actionsKey in actions.Keys)
+            {
+                var action = actions[actionsKey];
+                if (action.type == InputActionType.Button)
+                {
+                    action.isPressed = false;
+                    action.wasPressed = false;
+                }
+                else if (action.type == InputActionType.Value)
+                {
+                    action.vector2 = Vector2.zero;
+                }
+            }
+        }
     }
     
     public class InputComponentDefinition : ComponentDefinitionBase
