@@ -19,11 +19,13 @@ namespace Game.Components.Abilities
                 abilitiesComponent.Add(abilityDefinitionObject.abilityDefinition.Create());
             }
 
-            if (abilitiesParent != null)
+            if (abilitiesParent)
             {
                 var abilityDefinitionFromParent = abilitiesParent.GetComponentsInChildren<AbilityDefinitionObject>();
                 foreach (var abilityDefinitionObject in abilityDefinitionFromParent)
                 {
+                    if (!abilityDefinitionObject.gameObject.activeSelf)
+                        continue;
                     abilitiesComponent.Add(abilityDefinitionObject.abilityDefinition.Create());
                 }
             }
