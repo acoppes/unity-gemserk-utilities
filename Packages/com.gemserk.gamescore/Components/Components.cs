@@ -181,10 +181,18 @@ namespace Game.Components
         public bool invulnerable => invulnerableCount > 0;
 
         public AliveType previousAliveState;
-        public AliveType aliveType => current > 0 ? AliveType.Alive : AliveType.Death;
+        
+        public AliveType aliveType
+        {
+            [MethodImpl(MethodImplOptions.AggressiveInlining)]
+            get => current > 0 ? AliveType.Alive : AliveType.Death;
+        }
 
-        public bool wasKilledLastFrame => previousAliveState == AliveType.Alive &&
-                                         aliveType == AliveType.Death;
+        public bool wasKilledLastFrame
+        {
+            [MethodImpl(MethodImplOptions.AggressiveInlining)]
+            get => previousAliveState == AliveType.Alive && aliveType == AliveType.Death;
+        }
 
         public bool autoDestroyOnDeath;
         public bool autoDisableOnDeath;
