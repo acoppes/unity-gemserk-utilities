@@ -1,8 +1,10 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using Game.Components;
 using Game.Components.Abilities;
 using Game.Models;
+using Game.Systems;
 using Gemserk.Leopotam.Ecs;
 using Gemserk.Utilities;
 using UnityEngine;
@@ -141,7 +143,7 @@ namespace Game.Utilities
                 rangeMultiplier = 1f
             });
         }
-
+        
         public static Target GetFirstTarget(this World world, RuntimeTargetingParameters runtimeTargetingParameters)
         {
             tempTargets.Clear();
@@ -152,7 +154,7 @@ namespace Game.Utilities
             return null;
         }
         
-
+        [Obsolete]
         public static List<Target> GetTargetsFromHitboxes(this World world, HitBox area, RuntimeTargetingParameters runtimeTargetingParameters, int maxTargets = 0)
         {
             var results = new List<Target>();
@@ -219,23 +221,46 @@ namespace Game.Utilities
         {
             var targetsCount = 0;
             
-            var targetComponents = world.GetComponents<TargetComponent>();
-
-            // TODO: cache filter or move it to system
-            var ecsFilter = world.GetFilter<TargetComponent>().Exc<DisabledComponent>().End();
-                
-            foreach (var entity in ecsFilter)
+            for (var targetTypeIndex = 0; targetTypeIndex < TargetingUtilsTargets.Instance.targetsPerType.Length; targetTypeIndex++)
             {
                 if (maxTargets > 0 && targetsCount >= maxTargets)
                     break;
-                    
-                var targetComponent = targetComponents.Get(entity);
-                if (ValidateTarget(targetComponent.target, runtimeTargetingParameters))
+
+                var targetType = 1 << targetTypeIndex;
+                
+                if (!runtimeTargetingParameters.filter.targetTypes.HasTargetFlag(targetType))
                 {
-                    results.Add(targetComponent.target);
-                    targetsCount++;
+                    continue;
+                }
+
+                var targets = TargetingUtilsTargets.Instance.targetsPerType[targetTypeIndex];
+                foreach (var target in targets)
+                {
+                    if (maxTargets > 0 && targetsCount >= maxTargets)
+                        break;
+                    
+                    if (ValidateTarget(target, runtimeTargetingParameters))
+                    {
+                        results.Add(target);
+                        targetsCount++;
+                    }
                 }
             }
+            
+            // var ecsFilter = world.GetFilter<TargetComponent>().End();
+            // var targetComponents = world.GetComponents<TargetComponent>();
+            // foreach (var entity in ecsFilter)
+            // {
+            //     if (maxTargets > 0 && targetsCount >= maxTargets)
+            //         break;
+            //         
+            //     var targetComponent = targetComponents.Get(entity);
+            //     if (ValidateTarget(targetComponent.target, runtimeTargetingParameters))
+            //     {
+            //         results.Add(targetComponent.target);
+            //         targetsCount++;
+            //     }
+            // }
 
             runtimeTargetingParameters.filter.sorter?.Sort(results, runtimeTargetingParameters);
 

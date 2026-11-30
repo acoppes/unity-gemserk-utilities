@@ -23,11 +23,15 @@ namespace Game.Utilities
     
     public class Target
     {
+        public const int TotalTargetTypes = 8;
+        
         public Entity entity;
 
         // these two values are part of the declaration, are not overwritten later by another component
         // so they should be kept as original values.
         public int targetType;
+        public int targetTypeIndex;
+        
         public int player;
 
         public bool disabled;
@@ -79,5 +83,16 @@ namespace Game.Utilities
         {
             return ((int)self & flag) == flag;
         }
+        
+        public static int GetTargetTypeIndex(int targetTypeMask)
+        {
+            for (int i = 0; i < Target.TotalTargetTypes; i++) {
+                if (targetTypeMask >> i == 1) {
+                    return i;
+                }
+            }
+            return -1;
+        }
     }
+    
 }

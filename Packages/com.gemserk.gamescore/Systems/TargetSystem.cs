@@ -1,12 +1,58 @@
+using System.Collections.Generic;
 using Game.Components;
+using Game.Utilities;
 using Gemserk.Leopotam.Ecs;
 using Leopotam.EcsLite;
 using Leopotam.EcsLite.Di;
-using UnityEngine;
 
 namespace Game.Systems
 {
-    public class TargetSystem : BaseSystem, IEcsRunSystem
+    public class TargetingUtilsTargets
+    {
+        public static TargetingUtilsTargets Instance
+        {
+            get
+            {
+                if (instance == null)
+                {
+                    instance = new TargetingUtilsTargets();
+                }
+                return instance;
+            }
+        }
+
+        private static TargetingUtilsTargets instance;
+        
+        public readonly List<Target>[] targetsPerType = new List<Target>[Target.TotalTargetTypes];
+
+        public static void RegisterTarget(Target target)
+        {
+            Instance.targetsPerType[target.targetTypeIndex].Add(target);
+        }
+        
+        public static void UnregisterTarget(Target target)
+        {
+            Instance.targetsPerType[target.targetTypeIndex].Remove(target);
+        }
+        
+        private TargetingUtilsTargets()
+        {
+            for (var i = 0; i < targetsPerType.Length; i++)
+            { 
+                targetsPerType[i] = new List<Target>();
+            }
+        }
+
+        public static void Reset()
+        {
+            for (var index = 0; index < Instance.targetsPerType.Length; index++)
+            {
+                Instance.targetsPerType[index].Clear();
+            }
+        }
+    }
+    
+    public class TargetSystem : BaseSystem, IEcsRunSystem, IEntityCreatedHandler, IEntityDestroyedHandler, IEcsInitSystem, IEcsDestroySystem
     {
         readonly EcsFilterInject<Inc<TargetComponent>, Exc<DisabledComponent>> filter = default;
         readonly EcsFilterInject<Inc<TargetComponent, PositionComponent>, Exc<DisabledComponent>> positionFilter = default;
@@ -15,6 +61,34 @@ namespace Game.Systems
         readonly EcsFilterInject<Inc<TargetComponent, MovementComponent>, Exc<DisabledComponent>> movementFilter = default;
         
         readonly EcsFilterInject<Inc<TargetComponent, DisabledComponent>> disabledEntities = default;
+        
+        public void Init(EcsSystems systems)
+        {
+            TargetingUtilsTargets.Reset();
+        }
+        
+        public void Destroy(EcsSystems systems)
+        {
+            TargetingUtilsTargets.Reset();
+        }
+        
+        public void OnEntityCreated(World world, Entity entity)
+        {
+            if (entity.Has<TargetComponent>())
+            {
+                var target = entity.Get<TargetComponent>().target;
+                TargetingUtilsTargets.RegisterTarget(target);
+            }
+        }
+
+        public void OnEntityDestroyed(World world, Entity entity)
+        {
+            if (entity.Has<TargetComponent>())
+            {
+                var target = entity.Get<TargetComponent>().target;
+                TargetingUtilsTargets.UnregisterTarget(target);
+            }
+        }
         
         public void Run(EcsSystems systems)
         {
@@ -68,9 +142,9 @@ namespace Game.Systems
             {
                 ref var targetComponent = ref movementFilter.Pools.Inc1.Get(entity);
                 var movementComponent = movementFilter.Pools.Inc2.Get(entity);
-
                 targetComponent.target.velocity = movementComponent.currentVelocity;
             }
         }
+        
     }
 }

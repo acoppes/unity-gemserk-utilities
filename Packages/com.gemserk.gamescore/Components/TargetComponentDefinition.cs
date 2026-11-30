@@ -22,12 +22,15 @@ namespace Game.Components
 
         public override void Apply(World world, Entity entity)
         {
+            var targetTypeFlag = targetTypeAsset ? targetTypeAsset.value : (int)targetType;
+            
             world.AddComponent(entity, new TargetComponent()
             {
                 target = new Target
                 {
                     entity = entity,
-                    targetType = targetTypeAsset ? targetTypeAsset.value : (int) targetType,
+                    targetType = targetTypeFlag,
+                    targetTypeIndex = TargetExtensions.GetTargetTypeIndex(targetTypeFlag),
                     size = size
                 }
             });
