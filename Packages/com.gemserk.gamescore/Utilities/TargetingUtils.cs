@@ -218,49 +218,59 @@ namespace Game.Utilities
         }
         
         public static int GetTargets(this World world, RuntimeTargetingParameters runtimeTargetingParameters, List<Target> results, int maxTargets = 0)
-        {
+        { 
             var targetsCount = 0;
             
-            for (var targetTypeIndex = 0; targetTypeIndex < TargetingUtilsTargets.Instance.targetsPerType.Length; targetTypeIndex++)
+            if (maxTargets > 0 && runtimeTargetingParameters.filter.sorter == null)
             {
-                if (maxTargets > 0 && targetsCount >= maxTargets)
-                    break;
-
-                var targetType = 1 << targetTypeIndex;
-                
-                if (!runtimeTargetingParameters.filter.targetTypes.HasTargetFlag(targetType))
+                for (var targetTypeIndex = 0; targetTypeIndex < TargetingUtilsTargets.Instance.targetsPerType.Length; targetTypeIndex++)
                 {
-                    continue;
-                }
-
-                var targets = TargetingUtilsTargets.Instance.targetsPerType[targetTypeIndex];
-                foreach (var target in targets)
-                {
-                    if (maxTargets > 0 && targetsCount >= maxTargets)
+                    if (targetsCount >= maxTargets)
                         break;
-                    
-                    if (ValidateTarget(target, runtimeTargetingParameters))
+                                    
+                    var targetType = 1 << targetTypeIndex;
+                                    
+                    if (!runtimeTargetingParameters.filter.targetTypes.HasTargetFlag(targetType))
                     {
-                        results.Add(target);
-                        targetsCount++;
+                        continue;
+                    }
+
+                    var targets = TargetingUtilsTargets.Instance.targetsPerType[targetTypeIndex];
+                    foreach (var target in targets)
+                    {
+                        if (ValidateTarget(target, runtimeTargetingParameters))
+                        {
+                            results.Add(target);
+                            targetsCount++;
+                            
+                            if (targetsCount >= maxTargets)
+                                break;
+                        }
                     }
                 }
             }
-            
-            // var ecsFilter = world.GetFilter<TargetComponent>().End();
-            // var targetComponents = world.GetComponents<TargetComponent>();
-            // foreach (var entity in ecsFilter)
-            // {
-            //     if (maxTargets > 0 && targetsCount >= maxTargets)
-            //         break;
-            //         
-            //     var targetComponent = targetComponents.Get(entity);
-            //     if (ValidateTarget(targetComponent.target, runtimeTargetingParameters))
-            //     {
-            //         results.Add(targetComponent.target);
-            //         targetsCount++;
-            //     }
-            // }
+            else
+            {
+                for (var targetTypeIndex = 0; targetTypeIndex < TargetingUtilsTargets.Instance.targetsPerType.Length; targetTypeIndex++)
+                {
+                    var targetType = 1 << targetTypeIndex;
+                                    
+                    if (!runtimeTargetingParameters.filter.targetTypes.HasTargetFlag(targetType))
+                    {
+                        continue;
+                    }
+
+                    var targets = TargetingUtilsTargets.Instance.targetsPerType[targetTypeIndex];
+                    foreach (var target in targets)
+                    {
+                        if (ValidateTarget(target, runtimeTargetingParameters))
+                        {
+                            results.Add(target);
+                            targetsCount++;
+                        }
+                    }
+                }
+            }
 
             runtimeTargetingParameters.filter.sorter?.Sort(results, runtimeTargetingParameters);
 

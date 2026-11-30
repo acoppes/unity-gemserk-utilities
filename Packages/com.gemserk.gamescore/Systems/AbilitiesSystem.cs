@@ -133,80 +133,11 @@ namespace Game.Systems
                             temporaryTargets.Clear();
                             var runtimeTargetingParameters = ability.GetRuntimeTargetingParameters();
 
-                            // stop target search if no sorter
-                            if (ability.maxTargets > 0 && runtimeTargetingParameters.filter.sorter == null)
+                            if (world.GetTargets(runtimeTargetingParameters, temporaryTargets,
+                                    ability.maxTargets) > 0)
                             {
-                                // foreach (var targetEntity in targetsFilter.Value)
-                                // {
-                                //     var targetComponent = targetsFilter.Pools.Inc1.Get(targetEntity);
-                                //     if (TargetingUtils.ValidateTarget(targetComponent.target, runtimeTargetingParameters))
-                                //     {
-                                //         temporaryTargets.Add(targetComponent.target);
-                                //         if (temporaryTargets.Count >= ability.maxTargets)
-                                //         {
-                                //             break;
-                                //         }
-                                //     }
-                                // }
-                                
-                                for (var targetTypeIndex = 0; targetTypeIndex < TargetingUtilsTargets.Instance.targetsPerType.Length; targetTypeIndex++)
-                                {
-                                    if (temporaryTargets.Count >= ability.maxTargets)
-                                        break;
-                                    
-                                    var targetType = 1 << targetTypeIndex;
-                                    
-                                    if (!runtimeTargetingParameters.filter.targetTypes.HasTargetFlag(targetType))
-                                    {
-                                        continue;
-                                    }
-
-                                    var targets = TargetingUtilsTargets.Instance.targetsPerType[targetTypeIndex];
-                                    foreach (var target in targets)
-                                    {
-                                        if (TargetingUtils.ValidateTarget(target, runtimeTargetingParameters))
-                                        {
-                                            temporaryTargets.Add(target);
-                                            if (temporaryTargets.Count >= ability.maxTargets)
-                                                break;
-                                        }
-                                    }
-                                }
+                                ability.CopyTargets(temporaryTargets);
                             }
-                            else
-                            {
-                                // foreach (var targetEntity in targetsFilter.Value)
-                                // {
-                                //     var targetComponent = targetsFilter.Pools.Inc1.Get(targetEntity);
-                                //     if (TargetingUtils.ValidateTarget(targetComponent.target, runtimeTargetingParameters))
-                                //     {
-                                //         temporaryTargets.Add(targetComponent.target);
-                                //     }
-                                // }
-                                
-                                for (var targetTypeIndex = 0; targetTypeIndex < TargetingUtilsTargets.Instance.targetsPerType.Length; targetTypeIndex++)
-                                {
-                                    var targetType = 1 << targetTypeIndex;
-                                    
-                                    if (!runtimeTargetingParameters.filter.targetTypes.HasTargetFlag(targetType))
-                                    {
-                                        continue;
-                                    }
-
-                                    var targets = TargetingUtilsTargets.Instance.targetsPerType[targetTypeIndex];
-                                    foreach (var target in targets)
-                                    {
-                                        if (TargetingUtils.ValidateTarget(target, runtimeTargetingParameters))
-                                        {
-                                            temporaryTargets.Add(target);
-                                        }
-                                    }
-                                }
-                            }
-
-                            runtimeTargetingParameters.filter.sorter?.Sort(temporaryTargets, runtimeTargetingParameters);
-
-                            ability.CopyTargets(temporaryTargets);
                         }
                     }
                     
