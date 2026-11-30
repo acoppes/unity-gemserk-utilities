@@ -211,7 +211,7 @@ namespace Game.Components
         {
             if (physicsComponentType == PhysicsComponentType.Physics3d)
             {
-                if (prefab != null)
+                if (prefab)
                 {
                     world.AddComponent(entity, new PhysicsComponent()
                     {
@@ -243,7 +243,7 @@ namespace Game.Components
             }
             else
             {
-                if (prefab != null)
+                if (prefab)
                 {
                     world.AddComponent(entity, new Physics2dComponent()
                     {
