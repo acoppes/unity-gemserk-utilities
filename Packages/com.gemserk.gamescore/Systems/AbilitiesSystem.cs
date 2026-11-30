@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Game.Components;
 using Game.Components.Abilities;
 using Game.Utilities;
 using Gemserk.Leopotam.Ecs;
@@ -14,10 +13,6 @@ namespace Game.Systems
         readonly EcsFilterInject<Inc<AbilitiesComponent, PositionComponent>, Exc<DisabledComponent>> positionFilter = default;
         readonly EcsFilterInject<Inc<AbilitiesComponent, LookingDirection>, Exc<DisabledComponent>> directionFilter = default;
         readonly EcsFilterInject<Inc<AbilitiesComponent, PlayerComponent>, Exc<DisabledComponent>> playerFilter = default;
-        
-        // readonly EcsFilterInject<Inc<TargetComponent>, Exc<DisabledComponent>> targetsFilter = default;
-        
-        // var ecsFilter = world.GetFilter<TargetComponent>().Exc<DisabledComponent>().End();
         
         private readonly List<Target> temporaryTargets = new List<Target>();
         
