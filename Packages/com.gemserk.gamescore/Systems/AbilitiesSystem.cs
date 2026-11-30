@@ -23,6 +23,12 @@ namespace Game.Systems
         
         public void Run(EcsSystems systems)
         {
+            // use object and component enabled to pause update
+            if (!isActiveAndEnabled)
+            {
+                return;
+            }
+            
             foreach (var entity in positionFilter.Value)
             {
                 ref var abilities = ref positionFilter.Pools.Inc1.Get(entity);

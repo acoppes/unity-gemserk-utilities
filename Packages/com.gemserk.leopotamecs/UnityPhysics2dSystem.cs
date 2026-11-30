@@ -19,6 +19,12 @@ namespace Gemserk.Leopotam.Ecs
         
         public void Run(EcsSystems systems)
         {
+            // use object and component enabled to pause update
+            if (!isActiveAndEnabled)
+            {
+                return;
+            }
+            
             if (!disableSimulation)
             {
                 Physics2D.Simulate(Time.deltaTime);
