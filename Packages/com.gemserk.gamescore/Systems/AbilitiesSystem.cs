@@ -128,11 +128,9 @@ namespace Game.Systems
                             temporaryTargets.Clear();
                             var runtimeTargetingParameters = ability.GetRuntimeTargetingParameters();
 
-                            if (world.GetTargets(runtimeTargetingParameters, temporaryTargets,
-                                    ability.maxTargets) > 0)
-                            {
-                                ability.CopyTargets(temporaryTargets);
-                            }
+                            world.GetTargets(runtimeTargetingParameters, temporaryTargets, ability.maxTargets);
+                            
+                            ability.CopyTargets(temporaryTargets);
                         }
                     }
                     
