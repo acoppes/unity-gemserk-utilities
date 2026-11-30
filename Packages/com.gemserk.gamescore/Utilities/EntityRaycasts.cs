@@ -14,6 +14,8 @@ namespace Game.Utilities
     
     public static class EntityRaycasts
     {
+        public static bool DebugDrawPhysics = false;
+        
         // TODO: make optional provide how many hits it wants...
         
         private static RaycastHit2D[] _tempHits = new RaycastHit2D[20];
@@ -21,8 +23,18 @@ namespace Game.Utilities
         public static List<EntityHit> GetEntitiesFromPhysics2dRaycast(Vector3 position, Vector3 direction, 
             ContactFilter2D contactFilter2D, float distance, List<EntityHit> entities, Func<Entity, bool> filter = null)
         {
-            var hitCount = DrawPhysics2D.Raycast(position, direction,
-                contactFilter2D, _tempHits, distance);
+            var hitCount = 0;
+            
+            if (DebugDrawPhysics)
+            {
+                hitCount = DrawPhysics2D.Raycast(position, direction,
+                    contactFilter2D, _tempHits, distance);
+            }
+            else
+            {
+                hitCount = Physics2D.Raycast(position, direction,
+                    contactFilter2D, _tempHits, distance);
+            }
             
             for (var i = 0; i < hitCount; i++)
             {
