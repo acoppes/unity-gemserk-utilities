@@ -69,27 +69,33 @@ namespace Game.Systems
                         ref var spawnPack = ref spawner.currentSpawnPack.Get<SpawnPackComponent>();
                         var definition = spawnPack.spawnPackDefinitions[spawnPack.currentSpawnIndex];
                         
-                        var spawnedEntity = world.CreateEntity(definition);
-
                         var randomPosition = UnityEngine.Random.insideUnitCircle * spawner.randomRadius;
+                        var spawnPosition = position.value;
+                        var sourceEntity = world.GetEntity(e);
+                        var sourcePlayer = player.player;
                         
-                        ref var spawnedEntityPosition = ref world.GetComponent<PositionComponent>(spawnedEntity);
-                        
-                        if (spawnedEntityPosition.type == 0)
+                        var spawnedEntity = world.CreateEntity(definition, null, (newEntity) =>
                         {
-                            spawnedEntityPosition.value =
-                                position.value + new Vector3(randomPosition.x, 0, randomPosition.y);
-                        } else if (spawnedEntityPosition.type == 1)
-                        {
-                            spawnedEntityPosition.value =
-                                position.value + new Vector3(randomPosition.x,  randomPosition.y, 0);
-                        }
-                        
-                        if (world.HasComponent<PlayerComponent>(spawnedEntity))
-                        {
-                            ref var spawnedEntityPlayer = ref world.GetComponent<PlayerComponent>(spawnedEntity);
-                            spawnedEntityPlayer.player = player.player;
-                        }
+                            ref var spawnedEntityPosition = ref world.GetComponent<PositionComponent>(newEntity);
+
+                            var newEntityPos = spawnPosition + new Vector3(randomPosition.x, 0, randomPosition.y);
+                            
+                            if (spawnedEntityPosition.type == 1)
+                            {
+                                newEntityPos = spawnPosition + new Vector3(randomPosition.x,  randomPosition.y, 0);
+                            }
+
+                            newEntity.Get<PositionComponent>().value = newEntityPos;
+                            newEntity.Get<PlayerComponent>().player = sourcePlayer;
+                            newEntity.AddOrSet(new StartingPositionComponent()
+                            {
+                                value = newEntityPos
+                            });
+                            newEntity.AddOrSet(new SourceEntityComponent()
+                            {
+                                source = sourceEntity
+                            });
+                        });
 
                         spawner.cooldown.Reset();
                         spawner.lastFrameSpawnedEntity = spawnedEntity;
@@ -104,7 +110,7 @@ namespace Game.Systems
                         if (spawnPack.spawnPackCompleted)
                         {
                             // signal spawn completed
-                            if (onSpawnPackCompletedSignal != null)
+                            if (onSpawnPackCompletedSignal)
                             {
                                 onSpawnPackCompletedSignal.Signal(spawner.currentSpawnPack);
                             }
