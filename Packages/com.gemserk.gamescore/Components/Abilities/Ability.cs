@@ -26,7 +26,7 @@ namespace Game.Components.Abilities
         {
             IfNoExecuting = 0, // reloads when no executing
             IfNoActionsExecuting = 1, // reloads when no action executing
-            Disabled = 2, // doesn't automatically reload
+            None = 2, // doesn't automatically reload
         }
 
         public enum ResetCooldownType
@@ -54,6 +54,8 @@ namespace Game.Components.Abilities
         
         public ReloadCooldownType cooldownType = ReloadCooldownType.IfNoExecuting;
         public ResetCooldownType resetCooldownType = ResetCooldownType.None;
+
+        public bool cooldownReloadDisabled;
         
         public bool isReady => cooldown.IsReady && isLoaded;
         public bool hasTargets => abilityTargets.Count > 0;

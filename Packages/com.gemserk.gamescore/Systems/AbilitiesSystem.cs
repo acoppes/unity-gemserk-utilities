@@ -98,7 +98,7 @@ namespace Game.Systems
                         reloadCooldown = true;
                     }
 
-                    if (ability.cooldownType == Ability.ReloadCooldownType.Disabled)
+                    if (ability.cooldownType == Ability.ReloadCooldownType.None || ability.cooldownReloadDisabled)
                     {
                         reloadCooldown = false;
                     }
