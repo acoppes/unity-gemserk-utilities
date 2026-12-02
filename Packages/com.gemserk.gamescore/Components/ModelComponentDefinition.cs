@@ -34,6 +34,11 @@ namespace Game.Components
         public bool hasSubModelObject;
     }
 
+    public struct ModelSpriteChanged : ITagComponent
+    {
+        
+    }
+
     public struct ModelComponent : IEntityComponent
     {
         public enum Visiblity
