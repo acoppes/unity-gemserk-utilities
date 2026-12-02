@@ -2,6 +2,7 @@
 using Gemserk.Leopotam.Ecs;
 using Leopotam.EcsLite;
 using Leopotam.EcsLite.Di;
+using ShipMiner.Components;
 using UnityEngine;
 
 namespace Game.Systems
@@ -16,7 +17,8 @@ namespace Game.Systems
     
     public class CopyFromAnimationToModelSystem : BaseSystem, IEcsRunSystem, IEntityCreatedHandler
     {
-        readonly EcsFilterInject<Inc<AnimationsComponent, ModelInstanceComponent, CopyAnimationCacheComponent>, Exc<DisabledComponent>> filter = default;
+        readonly EcsFilterInject<Inc<AnimationsComponent, ModelInstanceComponent, CopyAnimationCacheComponent>, 
+            Exc<DisabledComponent, OutsideCameraComponent>> filter = default;
         
         public void OnEntityCreated(World world, Entity entity)
         {
