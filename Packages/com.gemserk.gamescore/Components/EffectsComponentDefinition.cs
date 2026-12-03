@@ -98,7 +98,7 @@ namespace Game.Components
         {
             world.AddComponent(entity, new EffectsComponent()
             {
-                effects = effects,
+                effects = new List<Effect>(effects),
                 factor = 1f,
                 valueMultiplier = 1f,
                 minDelay = minDelay,
