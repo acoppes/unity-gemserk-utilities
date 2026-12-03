@@ -37,6 +37,7 @@ namespace Game.Editor.Tests
             var gameObject = new GameObject();
             world = gameObject.AddComponent<World>();
 
+            gameObject.AddComponent<TargetSystem>();
             gameObject.AddComponent<EffectSystem>();
             
             world.fixedUpdateParent = world.transform;
@@ -110,7 +111,8 @@ namespace Game.Editor.Tests
                         aliveType = HealthComponent.AliveType.Alive,
                         targetType = (int) TargetType.TargetType0,
                         healthFactor = 1,
-                        position = new Vector3(0, 0, 0)
+                        position = new Vector3(0, 0, 0),
+                        disabled = false
                     }
                 });
             });
@@ -125,7 +127,8 @@ namespace Game.Editor.Tests
                         aliveType = HealthComponent.AliveType.Alive,
                         targetType = (int) TargetType.TargetType0,
                         healthFactor = 1,
-                        position = new Vector3(10, 0, 0)
+                        position = new Vector3(10, 0, 0),
+                        disabled = false
                     }
                 });
             });
@@ -165,7 +168,8 @@ namespace Game.Editor.Tests
                         distanceType = TargetingFilter.CheckDistanceType.Nothing,
                         playerAllianceType = PlayerAllianceType.Everything,
                         range = new MinMaxFloat(0, 10),
-                        targetTypes = TargetType.Everything
+                        targetTypes = TargetType.Everything,
+                        targetEnableType = TargetingFilter.TargetEnableType.Everything
                     },
                     effectDefinitions = new List<IEntityDefinition>()
                     {
