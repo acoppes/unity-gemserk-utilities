@@ -2,7 +2,6 @@ using System;
 using System.Runtime.CompilerServices;
 using Game.Components;
 using Gemserk.Leopotam.Ecs;
-using Gemserk.Utilities;
 using Leopotam.EcsLite;
 using Leopotam.EcsLite.Di;
 using UnityEngine;
@@ -13,15 +12,19 @@ namespace Game.Systems
     {
         public static bool DebugLogDamages;
         
+        readonly EcsFilterInject<Inc<HealthComponent, PlayerComponent>, Exc<DisabledComponent>> teamDamageResistanceFilter = default;
+        
         readonly EcsFilterInject<Inc<HealthComponent>, Exc<DisabledComponent>> filter = default;
         readonly EcsFilterInject<Inc<HealthComponent, HealthPlayerTeamDamageMultiplier, PlayerComponent>, Exc<DisabledComponent>> damagePerTeamFilter = default;
         readonly EcsFilterInject<Inc<HealthStateChangedEvent>> stateChangedFilter = default;
         
         public static readonly float[] DamageMultipliersPerTeam = new float[PlayerComponent.MaxPlayers];
+        public static readonly float[] DamageReductionPerTeam = new float[PlayerComponent.MaxPlayers];
         
         public void Init(EcsSystems systems)
         {
             Array.Fill(DamageMultipliersPerTeam, 1f);
+            Array.Fill(DamageReductionPerTeam, 0f);
         }
         
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -49,6 +52,23 @@ namespace Game.Systems
             foreach (var e in stateChangedFilter.Value)
             {
                 stateChangedFilter.Pools.Inc1.Del(e);
+            }
+            
+            // pre process damages to multiply per team
+            foreach (var e in teamDamageResistanceFilter.Value)
+            {
+                ref var health = ref teamDamageResistanceFilter.Pools.Inc1.Get(e);
+                var player = teamDamageResistanceFilter.Pools.Inc2.Get(e);
+
+                for (var i = 0; i < health.damages.Count; i++)
+                {
+                    var healthChange = health.damages[i];
+                    var damageReduction = DamageReductionPerTeam[player.player];
+                    
+                    var resistanceMultiplier = Mathf.Clamp(1f - damageReduction, 0, 2f);
+                    healthChange.value *= resistanceMultiplier;
+                    health.damages[i] = healthChange;
+                }
             }
             
             // pre process damages to multiply per team
@@ -108,13 +128,8 @@ namespace Game.Systems
                         {
                             Debug.Log($"DAMAGE VALUE ORIGINAL: [{entity}] {damage.value}");
                         }
-
-                        var teamDamageMultiplier = 1f;
                         
-                        if (damage.player >= 0 && damage.player < DamageMultipliersPerTeam.Length)
-                        {
-                            teamDamageMultiplier = DamageMultipliersPerTeam[damage.player];
-                        }
+                        var teamDamageMultiplier = DamageMultipliersPerTeam[damage.player];
                         
                         damage = ProcessDamage(ref health, damage, teamDamageMultiplier);
                         

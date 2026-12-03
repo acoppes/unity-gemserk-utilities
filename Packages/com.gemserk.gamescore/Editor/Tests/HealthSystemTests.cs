@@ -229,6 +229,72 @@ namespace Game.Editor.Tests
         }
         
         [Test]
+        public void HealthSystem_ProcessDamage_DamageReduction()
+        {
+            var e = world.CreateEntity(null, null, entity =>
+            {
+                entity.Add(new PlayerComponent
+                {
+                    player = 0
+                });
+                entity.Add(new HealthComponent
+                {
+                    damages = new List<HealthChangeData>(),
+                    processedDamages = new List<HealthChangeData>(),
+                    healEffects = new List<HealthChangeData>(),
+                    processedHealEffects = new List<HealthChangeData>(),
+                    current = 50,
+                    total = 200
+                });
+            });
+
+            HealthSystem.DamageReductionPerTeam[0] = 0.25f;
+            
+            e.Get<HealthComponent>().damages.Add(new HealthChangeData()
+            {
+                value = 40,
+                player = 1
+            });
+            
+            world.FixedUpdate();
+            
+            Assert.AreEqual(20f, e.Get<HealthComponent>().current, 0.01f);
+        }
+        
+        [Test]
+        public void HealthSystem_ProcessDamage_DamageReductionNegative()
+        {
+            var e = world.CreateEntity(null, null, entity =>
+            {
+                entity.Add(new PlayerComponent
+                {
+                    player = 0
+                });
+                entity.Add(new HealthComponent
+                {
+                    damages = new List<HealthChangeData>(),
+                    processedDamages = new List<HealthChangeData>(),
+                    healEffects = new List<HealthChangeData>(),
+                    processedHealEffects = new List<HealthChangeData>(),
+                    current = 100,
+                    total = 200
+                });
+            });
+
+            HealthSystem.DamageReductionPerTeam[0] = -1f;
+            
+            e.Get<HealthComponent>().damages.Add(new HealthChangeData()
+            {
+                value = 20,
+                player = 1
+            });
+            
+            world.FixedUpdate();
+            
+            Assert.AreEqual(60f, e.Get<HealthComponent>().current, 0.01f);
+        }
+        
+        [Test]
         public void HealthSystem_SpecificTeamDamageMultiplier()
         {
             var e = world.CreateEntity(null, null, entity =>
