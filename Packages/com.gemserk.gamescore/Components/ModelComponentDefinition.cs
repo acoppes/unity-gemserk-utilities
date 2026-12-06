@@ -39,6 +39,11 @@ namespace Game.Components
         
     }
 
+    public struct ModelSetColorComponent : ITagComponent
+    {
+        
+    }
+
     public struct ModelComponent : IEntityComponent
     {
         public enum Visiblity
@@ -97,6 +102,8 @@ namespace Game.Components
         [Tooltip("Fix final model rotation angle to rotate in partitions, use 0 or less to disable")]
         public float fixedRotationAngles = 0;
 
+        public bool disableSetColor;
+
         public override void Apply(World world, Entity entity)
         {
             Assert.IsNotNull(prefab, $"{gameObject.name}: ModelComponent needs prefab to work");
@@ -112,6 +119,18 @@ namespace Game.Components
                 flipUseRotation = flipUseRotation,
                 fixedRotationAngles = fixedRotationAngles
             });
+            
+            if (!disableSetColor)
+            {
+                entity.AddOrSet(new ModelSetColorComponent());
+            }
+            else
+            {
+                if (entity.Has<ModelSetColorComponent>())
+                {
+                    entity.Remove<ModelSetColorComponent>();
+                }
+            }
         }
     }
 }

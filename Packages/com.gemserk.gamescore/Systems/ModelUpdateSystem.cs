@@ -11,6 +11,7 @@ namespace Game.Systems
     public class ModelUpdateSystem : BaseSystem, IEcsRunSystem
     {
         readonly EcsFilterInject<Inc<ModelComponent, ModelInstanceComponent>, Exc<DisabledComponent>> modelFilter = default;
+        readonly EcsFilterInject<Inc<ModelComponent, ModelInstanceComponent, ModelSetColorComponent>, Exc<DisabledComponent>> modelColorFilter = default;
         
         readonly EcsFilterInject<Inc<ModelComponent, ModelInstanceComponent>, Exc<DisabledComponent, ModelSortingGroupComponent>> modelWithoutSortingFilter = default;
         readonly EcsFilterInject<Inc<ModelComponent, ModelSortingGroupComponent>, Exc<DisabledComponent>> modelWithSortingFilter = default;
@@ -49,6 +50,17 @@ namespace Game.Systems
                     modelComponent.isModelActive = false;
                     continue;
                 }
+                
+                // if (modelInstance.instance.hasSpriteRenderer)
+                // {
+                //     modelInstance.instance.spriteRenderer.color = modelComponent.color;
+                // }
+            }
+            
+            foreach (var entity in modelColorFilter.Value)
+            {
+                ref var modelComponent = ref modelColorFilter.Pools.Inc1.Get(entity);
+                ref var modelInstance = ref modelColorFilter.Pools.Inc2.Get(entity);
                 
                 if (modelInstance.instance.hasSpriteRenderer)
                 {
