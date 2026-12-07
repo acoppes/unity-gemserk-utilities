@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Globalization;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,8 +10,9 @@ namespace Game.Models
         private static readonly int Enter = Animator.StringToHash("Enter");
         
         public Text text;
-
+        
         public Animator animator;
+        public RectTransform targetTransform;
 
         public Vector3 defaultOffset = new Vector3(0, 2.5f, 0f);
         public Vector3 randomOffset = new Vector3(0, 0, 0f);
@@ -19,31 +21,36 @@ namespace Game.Models
         
         private Action<object> callback;
 
-        public void Play(Vector3 position, float total, Action<object> callback)
+        public void Play(Vector3 position, float total, Action<object> numberCallback)
         {
-            this.callback = callback;
+            callback = numberCallback;
 
             var positionOffset = new Vector3(
                 UnityEngine.Random.Range(-randomOffset.x, randomOffset.x), 
                 UnityEngine.Random.Range(-randomOffset.y, randomOffset.y), 
                 0);
             
-            transform.position = position + defaultOffset + positionOffset;
-            
             // text.text = $"{total:0}";
-            text.text = string.Format(numberFormat, total);
+            text.text = string.Format(CultureInfo.InvariantCulture, numberFormat, total);
 
-            if (animator != null)
+            if (animator)
             {
+                transform.position = position + defaultOffset + positionOffset;
                 animator.SetTrigger(Enter);
             }
             else
             {
-                LeanTween.moveY(gameObject, position.y + positionOffset.y, 0.35f)
-                    .setFrom(position.y + 1)
-                    .setEaseOutQuad()
-                    .setOnCompleteParam(gameObject)
-                    .setOnComplete(callback);
+                transform.position = position + defaultOffset + positionOffset;
+
+                var tween = LeanTween.moveLocalY(targetTransform.gameObject, 1f, 0.35f)
+                    .setFrom(0f)
+                    .setEaseOutQuad();
+
+                if (callback != null)
+                {
+                    tween.setOnCompleteParam(gameObject);
+                    tween.setOnComplete(numberCallback);
+                }
             }
         }
 
