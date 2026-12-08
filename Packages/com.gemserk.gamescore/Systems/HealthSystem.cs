@@ -62,12 +62,16 @@ namespace Game.Systems
 
                 for (var i = 0; i < health.damages.Count; i++)
                 {
-                    var healthChange = health.damages[i];
+                    var damage = health.damages[i];
                     var damageReduction = DamageReductionPerTeam[player.player];
+
+                    var resistanceMultiplier = 1f - damageReduction;
+                    if (resistanceMultiplier < 0f)
+                        resistanceMultiplier = 0f;
                     
-                    var resistanceMultiplier = Mathf.Clamp(1f - damageReduction, 0, 2f);
-                    healthChange.value *= resistanceMultiplier;
-                    health.damages[i] = healthChange;
+                    // Mathf.Clamp(1f - damageReduction, 0, 999f);
+                    damage.value *= resistanceMultiplier;
+                    health.damages[i] = damage;
                 }
             }
             
