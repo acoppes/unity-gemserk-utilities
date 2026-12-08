@@ -46,6 +46,12 @@ namespace Game.Models
                     .setFrom(0f)
                     .setEaseOutQuad();
 
+                // transform.localScale = new Vector3(2f, 2f, 2f);
+                
+                LeanTween.scale(targetTransform, new Vector3(1f, 1f, 1f), 2f / 60f)
+                    .setFrom(new Vector3(2f, 2f, 2f))
+                    .setEaseLinear();
+
                 if (callback != null)
                 {
                     tween.setOnCompleteParam(gameObject);
