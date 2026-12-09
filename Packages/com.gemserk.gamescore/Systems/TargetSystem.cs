@@ -78,6 +78,7 @@ namespace Game.Systems
             {
                 var target = entity.Get<TargetComponent>().target;
                 TargetingUtilsTargets.RegisterTarget(target);
+                target.entity = entity;
             }
         }
 
@@ -103,7 +104,6 @@ namespace Game.Systems
                 ref var target = ref filter.Pools.Inc1.Get(entity);
                 target.target.disabled = false;
                 target.target.targeted = false;
-                target.target.entity = world.GetEntity(entity);
             }
 
             foreach (var entity in positionFilter.Value)
