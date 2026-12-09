@@ -1,6 +1,6 @@
 ﻿using Gemserk.Leopotam.Ecs;
 
-namespace ShipMiner.Components
+namespace Game.Components
 {
     public struct CheckInsideCameraComponent : ITagComponent
     {
