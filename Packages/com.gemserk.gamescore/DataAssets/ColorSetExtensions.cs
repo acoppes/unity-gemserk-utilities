@@ -70,5 +70,18 @@ namespace Game.DataAssets
 
             return contents;
         }
+
+        public static bool CompareColors(Color a, Color b)
+        {
+            if (Mathf.RoundToInt(a.r * 255) != Mathf.RoundToInt(b.r * 255))
+                return false;
+            if (Mathf.RoundToInt(a.g * 255) != Mathf.RoundToInt(b.g * 255))
+                return false;
+            if (Mathf.RoundToInt(a.b * 255) != Mathf.RoundToInt(b.b * 255))
+                return false;
+            if (Mathf.RoundToInt(a.a * 255) != Mathf.RoundToInt(b.a * 255))
+                return false;
+            return true;
+        }
     }
 }
