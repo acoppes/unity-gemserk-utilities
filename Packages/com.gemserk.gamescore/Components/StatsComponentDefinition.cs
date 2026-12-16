@@ -60,7 +60,7 @@ namespace Game.Components
     
     public struct StatsComponent : IEntityComponent
     {
-        public static int MaxStats = 16;
+        public static int MaxStats = 20;
         
         public Stat[] stats;
 

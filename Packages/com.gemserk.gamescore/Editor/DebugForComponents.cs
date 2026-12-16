@@ -268,6 +268,14 @@ namespace Game.Editor
                 
                 EditorGUILayout.IntField("Total", total);
                 
+                EditorGUILayout.BeginHorizontal();
+                EditorGUILayout.LabelField("", GUILayout.MaxWidth(250));
+                EditorGUILayout.LabelField("B", GUILayout.MaxWidth(50));
+                EditorGUILayout.LabelField("A", GUILayout.MaxWidth(50));
+                EditorGUILayout.LabelField("M", GUILayout.MaxWidth(50));
+                EditorGUILayout.LabelField("V", GUILayout.MaxWidth(50));
+                EditorGUILayout.EndHorizontal();
+                
                 for (var i = 0; i < stats.stats.Length; i++)
                 {
                     var stat = stats.stats[i];
@@ -275,23 +283,29 @@ namespace Game.Editor
                     if (!stat.hasStat)
                         continue;
 
-                    EditorGUILayout.LabelField(RegisteredStats.StatToName(i));
-                    EditorGUI.indentLevel++;
+                    EditorGUILayout.BeginHorizontal();
+                    EditorGUILayout.LabelField(RegisteredStats.StatToName(i), GUILayout.MaxWidth(250));
+                    // EditorGUI.indentLevel++
                     // EditorGUILayout.BeginHorizontal();
-                    EditorGUI.BeginChangeCheck();
-                    stat.baseValue = EditorGUILayout.FloatField("BASE", stat.baseValue);
-                    EditorGUI.BeginDisabledGroup(true);
-                    EditorGUILayout.FloatField("ADD", stat.add);
-                    EditorGUILayout.FloatField("MULT", stat.mult);
-                    EditorGUILayout.FloatField("VALUE", stat.value);
-                    EditorGUI.EndDisabledGroup();
                     
+                    EditorGUI.BeginChangeCheck();
+                    stat.baseValue = EditorGUILayout.FloatField(stat.baseValue, GUILayout.MaxWidth(50));
                     if (EditorGUI.EndChangeCheck())
                     {
                         stats.stats[i] = stat;
                     }
+                    
+                    EditorGUI.BeginDisabledGroup(true);
+
+                    EditorGUILayout.FloatField(stat.add, GUILayout.MaxWidth(50));
+                    EditorGUILayout.FloatField(stat.mult, GUILayout.MaxWidth(50));
+                    EditorGUILayout.FloatField(stat.value, GUILayout.MaxWidth(50));
+                    EditorGUI.EndDisabledGroup();
+                    
+                    EditorGUILayout.EndHorizontal();
+                    
                     // EditorGUILayout.EndHorizontal();
-                    EditorGUI.indentLevel--;
+                    // EditorGUI.indentLevel--;
                 }
 
                 return true;
