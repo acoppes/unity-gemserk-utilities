@@ -23,6 +23,7 @@ namespace Game.Components
         public float mult;
         
         public float value => (baseValue + add) * mult;
+        public int valueAsInt => Mathf.RoundToInt(value);
 
         public bool hasStat => type != Undefined;
 
