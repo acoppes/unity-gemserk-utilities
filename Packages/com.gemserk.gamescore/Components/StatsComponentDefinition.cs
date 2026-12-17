@@ -376,17 +376,23 @@ namespace Game.Components
         {
             var stats = StatsComponent.Default();
 
-            for (var i = 0; i < statDefinitions.Count; i++)
+            for (var i = 0; i < RegisteredStats.TotalStats; i++)
             {
-                var statDefinition = statDefinitions[i];
-                stats.SetStat(new Stat()
+                var stat = new Stat()
                 {
                     type = i,
-                    baseValue = statDefinition.value,
+                    baseValue = 0,
                     add = 0f,
                     mult = 1f
                     // value = statDefinition.value
-                });
+                };
+
+                if (i < statDefinitions.Count)
+                {
+                    stat.baseValue = statDefinitions[i].value;
+                }
+                
+                stats.SetStat(stat);
             }
 
             entity.Add(stats);
