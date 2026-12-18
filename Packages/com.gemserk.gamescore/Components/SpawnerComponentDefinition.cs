@@ -54,7 +54,7 @@ namespace Game.Components
             spawnerComponent.currentSpawnPack = Entity.NullEntity;
             spawnerComponent.randomRadius = randomRadius;
 
-            if (spawnPackDefinition != null)
+            if (spawnPackDefinition)
             {
                 spawnerComponent.spawnPackDefinition = spawnPackDefinition.GetInterface<IEntityDefinition>();
             }
@@ -63,7 +63,7 @@ namespace Game.Components
             
             if (autoSpawnsOnStarts)
             {
-                var count = randomCount.RandomInRange();
+                var count = randomCount.RandomInRangeInclusive();
                 for (var i = 0; i < count; i++)
                 {
                     spawnerComponent.pending.Add(new SpawnPackData()
