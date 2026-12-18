@@ -114,7 +114,7 @@ namespace Game.LevelDesign
             if (modelComponentDefinition && animationComponentDefinition 
                                          && animationComponentDefinition.animationsAsset && animationComponentDefinition.enabled)
             {
-                if (modelComponentDefinition.prefab != null)
+                if (modelComponentDefinition.prefab)
                 {
                     var model = previewObject.GetComponent<Model>();
                     var defaultAnim = 0;
@@ -152,12 +152,12 @@ namespace Game.LevelDesign
                     if (modelComponentDefinition.sortingLayerType ==
                         ModelComponent.SortingLayerType.CopyFromComponent)
                     {
-                        if (model.sortingGroup != null)
+                        if (model.sortingGroup)
                         {
                             model.sortingGroup.sortingLayerName = modelComponentDefinition.sortingLayer;
                             model.sortingGroup.sortingOrder = modelComponentDefinition.sortingOrder;
                         }
-                        else if (model.spriteRenderer != null)
+                        else if (model.spriteRenderer)
                         {
                             model.spriteRenderer.sortingOrder =  modelComponentDefinition.sortingOrder;
                             model.spriteRenderer.sortingLayerName =  modelComponentDefinition.sortingLayer;
