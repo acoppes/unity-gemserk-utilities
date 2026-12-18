@@ -48,6 +48,7 @@ namespace Game.Components
                 healEffects = new List<HealthChangeData>(),
                 processedHealEffects = new List<HealthChangeData>(),
                 timeSinceLastHit = Mathf.Infinity,
+                timeSinceLastChange = Mathf.Infinity,
                 invulnerableCount = startsInvulnerable ? 1 : 0
             });
 

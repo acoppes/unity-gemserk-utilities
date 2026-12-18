@@ -173,6 +173,7 @@ namespace Game.Components
         public float damageResistance;
 
         public float timeSinceLastHit;
+        public float timeSinceLastChange;
         public float timeInFullHealth;
 
         public Cooldown temporaryInvulnerability;

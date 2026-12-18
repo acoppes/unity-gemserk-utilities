@@ -116,6 +116,7 @@ namespace Game.Systems
                 health.processedHealEffects.Clear();
                 
                 health.timeSinceLastHit += deltaTime;
+                health.timeSinceLastChange += deltaTime;
 
                 health.previousAliveState = health.aliveType;
                 
@@ -123,10 +124,15 @@ namespace Game.Systems
 
                 if (canReceiveDamage)
                 {
+                    if (health.damages.Count > 0)
+                    {
+                        health.timeSinceLastHit = 0;
+                        health.timeSinceLastChange = 0;
+                    }
+                    
                     for (var i = 0; i < health.damages.Count; i++)
                     {
                         var damage = health.damages[i];
-                        health.timeSinceLastHit = 0;
 
                         if (DebugLogDamages)
                         {
@@ -152,6 +158,11 @@ namespace Game.Systems
                     }
                 }
 
+                if (health.healEffects.Count > 0)
+                {
+                    health.timeSinceLastChange = 0;
+                }
+                
                 for (var i = 0; i < health.healEffects.Count; i++)
                 {
                     var heal = health.healEffects[i];
