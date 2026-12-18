@@ -56,7 +56,6 @@ namespace Game.Systems
                 if (e.Has<GameObjectComponent>())
                 {
                     ref var gameObjectComponent = ref e.Get<GameObjectComponent>();
-                    gameObjectComponent.gameObject.transform.position = startingDirection.value;
                     gameObjectComponent.gameObject.transform.rotation = Quaternion.Euler(0, 0,
                         Vector2.Angle(Vector2.right, direction.value.ToVector2()));
                 }
