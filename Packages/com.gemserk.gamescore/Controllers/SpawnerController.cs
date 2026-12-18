@@ -39,19 +39,29 @@ namespace Game.Controllers
 
                 foreach (var definition in definitions)
                 {
-                    var spawnedEntity = world.CreateEntity(definition);
-                
-                    ref var spawnedEntityPosition = ref world.GetComponent<PositionComponent>(spawnedEntity);
-                    spawnedEntityPosition.value = spawnPosition;
-                
-                    if (world.HasComponent<Physics2dComponent>(spawnedEntity))
+                    var spawnedEntity = world.CreateEntity(definition, null, (e) =>
                     {
-                        var physicsComponent = world.GetComponent<Physics2dComponent>(spawnedEntity);
-                        if (physicsComponent.body != null)
+                        e.AddOrSet(new StartingPositionComponent()
                         {
-                            physicsComponent.body.position = spawnPosition;
-                        }
-                    }
+                            value = spawnPosition
+                        });
+                        e.AddOrSet(new SourceEntityComponent()
+                        {
+                            source = entity
+                        });
+                    });
+                
+                    // ref var spawnedEntityPosition = ref world.GetComponent<PositionComponent>(spawnedEntity);
+                    // spawnedEntityPosition.value = spawnPosition;
+                    //
+                    // if (world.HasComponent<Physics2dComponent>(spawnedEntity))
+                    // {
+                    //     var physicsComponent = world.GetComponent<Physics2dComponent>(spawnedEntity);
+                    //     if (physicsComponent.body)
+                    //     {
+                    //         physicsComponent.body.position = spawnPosition;
+                    //     }
+                    // }
             
                     if (world.HasComponent<PlayerComponent>(spawnedEntity))
                     {
