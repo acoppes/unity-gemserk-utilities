@@ -14,7 +14,8 @@ namespace Game.Components
         public enum StartingLookingDirectionType
         {
             Fixed = 0,
-            Random2d = 1
+            Random2d = 1, 
+            None = 2
         }
 
         public StartingLookingDirectionType defaultLookingDirectionType = StartingLookingDirectionType.Fixed;
@@ -26,7 +27,7 @@ namespace Game.Components
 
         public override void Apply(World world, Entity entity)
         {
-            var direction = Vector3.zero;
+            var direction = Vector3.right;
 
             if (defaultLookingDirectionType == StartingLookingDirectionType.Fixed)
             {
@@ -46,10 +47,13 @@ namespace Game.Components
                 world.AddComponent(entity, new CopyLookingDirectionFromPhysics());
             }
 
-            world.AddComponent(entity, new StartingLookingDirection()
+            if (defaultLookingDirectionType != StartingLookingDirectionType.None)
             {
-                value = direction
-            });
+                world.AddComponent(entity, new StartingLookingDirection()
+                {
+                    value = direction
+                });
+            }
         }
     }
 }
