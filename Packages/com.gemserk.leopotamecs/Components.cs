@@ -22,6 +22,11 @@ namespace Gemserk.Leopotam.Ecs
             value = Vector2.right.Rotate(angleInDegrees * Mathf.Deg2Rad);
         }
     }
+
+    public struct StartingLookingDirection : IEntityComponent
+    {
+        public Vector3 value;
+    }
     
     public struct PositionComponent : IEntityComponent
     {

@@ -45,6 +45,11 @@ namespace Game.Components
             {
                 world.AddComponent(entity, new CopyLookingDirectionFromPhysics());
             }
+
+            world.AddComponent(entity, new StartingLookingDirection()
+            {
+                value = direction
+            });
         }
     }
 }

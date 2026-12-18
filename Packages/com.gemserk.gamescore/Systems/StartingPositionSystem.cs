@@ -4,6 +4,8 @@ using Gemserk.Leopotam.Ecs.Components;
 using Gemserk.Leopotam.Ecs.Events;
 using Leopotam.EcsLite;
 using Leopotam.EcsLite.Di;
+using MyBox;
+using UnityEngine;
 
 namespace Game.Systems
 {
@@ -36,6 +38,30 @@ namespace Game.Systems
                 }
                 
                 world.RemoveComponent<StartingPositionComponent>(e);
+            }
+            
+            if (world.HasComponent<StartingLookingDirection>(e))
+            {
+                var startingDirection = e.Get<StartingLookingDirection>();
+               
+                ref var direction = ref e.Get<LookingDirection>();
+                direction.value = startingDirection.value;
+
+                if (e.Has<Physics2dComponent>())
+                {
+                    ref var physicsComponent = ref e.Get<Physics2dComponent>();
+                    physicsComponent.body.rotation = Vector2.Angle(Vector2.right, direction.value.ToVector2());
+                }
+                
+                if (e.Has<GameObjectComponent>())
+                {
+                    ref var gameObjectComponent = ref e.Get<GameObjectComponent>();
+                    gameObjectComponent.gameObject.transform.position = startingDirection.value;
+                    gameObjectComponent.gameObject.transform.rotation = Quaternion.Euler(0, 0,
+                        Vector2.Angle(Vector2.right, direction.value.ToVector2()));
+                }
+                
+                world.RemoveComponent<StartingLookingDirection>(e);
             }
         }
 
