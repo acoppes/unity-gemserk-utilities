@@ -3,7 +3,6 @@ using Gemserk.Leopotam.Ecs;
 using Gemserk.Utilities;
 using Leopotam.EcsLite;
 using Leopotam.EcsLite.Di;
-using UnityEngine;
 
 namespace Game.Systems
 {
@@ -80,11 +79,16 @@ namespace Game.Systems
                  
                         if (regenPerTickCooldownReady)
                         {
-                            health.current += regeneration.regeneration;
-                            if (health.current > health.total)
+                            health.healEffects.Add(new HealthChangeData()
                             {
-                                health.current = health.total;
-                            }
+                                value = regeneration.regeneration
+                            });
+                            
+                            // health.current += regeneration.regeneration;
+                            // if (health.current > health.total)
+                            // {
+                            //     health.current = health.total;
+                            // }
                         }
                     }
                 } else if (regeneration.regenerationType ==
@@ -95,11 +99,16 @@ namespace Game.Systems
                     {
                         regeneration.isActive = true;
                         
-                        health.current += regenValue;
-                        if (health.current > health.total)
+                        health.healEffects.Add(new HealthChangeData()
                         {
-                            health.current = health.total;
-                        }
+                            value = regenValue
+                        });
+                        
+                        // health.current += regenValue;
+                        // if (health.current > health.total)
+                        // {
+                        //     health.current = health.total;
+                        // }
                     }
                 }
             }
