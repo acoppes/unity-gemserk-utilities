@@ -51,7 +51,7 @@ namespace Game.Components
             {
                 world.AddComponent(entity, new StartingLookingDirection()
                 {
-                    value = direction
+                    
                 });
             }
         }

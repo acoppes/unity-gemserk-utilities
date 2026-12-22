@@ -25,7 +25,7 @@ namespace Gemserk.Leopotam.Ecs
 
     public struct StartingLookingDirection : IEntityComponent
     {
-        public Vector3 value;
+        
     }
     
     public struct PositionComponent : IEntityComponent

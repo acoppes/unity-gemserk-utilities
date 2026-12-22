@@ -42,10 +42,7 @@ namespace Game.Systems
             
             if (world.HasComponent<StartingLookingDirection>(e))
             {
-                var startingDirection = e.Get<StartingLookingDirection>();
-               
                 ref var direction = ref e.Get<LookingDirection>();
-                direction.value = startingDirection.value;
 
                 if (e.Has<Physics2dComponent>())
                 {
