@@ -144,10 +144,9 @@ namespace Game.Components
         public Vector3 position;
         public int player;
         public Entity source;
-        
-        
-        public IEntityDefinition vfxDefinition;
-    }
+
+        public object data;
+     }
 
     public struct HealthPlayerTeamDamageMultiplier
     {

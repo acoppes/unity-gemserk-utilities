@@ -54,7 +54,6 @@ namespace Game.Triggers
                     value = damage,
                     position = position,
                     source = Entity.NullEntity,
-                    vfxDefinition = null,
                     player = player
                 });
             }

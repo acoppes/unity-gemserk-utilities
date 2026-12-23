@@ -28,24 +28,16 @@ namespace Game.Systems
                 {
                     var hit = health.processedDamages[i];
 
-                    if (hit.vfxDefinition == null)
+                    if (hit.data is IEntityDefinition vfxDefinition)
                     {
-                        continue;
+                        var hitVfxEntity = world.CreateEntity(vfxDefinition);
+                        ref var hitVfxPosition = ref world.GetComponent<PositionComponent>(hitVfxEntity);
+
+                        hitVfxPosition.value = position.value;
+                        hitVfxPosition.value.x += UnityEngine.Random.Range(-hitBox.hurt.size.x, hitBox.hurt.size.x) * 0.5f;
+                        hitVfxPosition.value.y += UnityEngine.Random.Range(0, hitBox.hurt.size.y);
+                        hitVfxPosition.value.z = position.value.z - 0.01f;
                     }
-
-                    var hitVfxEntity = world.CreateEntity(hit.vfxDefinition);
-                    ref var hitVfxPosition = ref world.GetComponent<PositionComponent>(hitVfxEntity);
-
-                    hitVfxPosition.value = position.value;
-                    hitVfxPosition.value.x += UnityEngine.Random.Range(-hitBox.hurt.size.x, hitBox.hurt.size.x) * 0.5f;
-                    hitVfxPosition.value.y += UnityEngine.Random.Range(0, hitBox.hurt.size.y);
-                    hitVfxPosition.value.z = position.value.z - 0.01f;
-                    
-                    // if (world.HasComponent<VfxComponent>(hitVfxEntity))
-                    // {
-                    //     ref var hitVfxComponent = ref world.GetComponent<VfxComponent>(hitVfxEntity);
-                    //     hitVfxComponent.delay = UnityEngine.Random.Range(0.0f, maxRandomDelay);
-                    // }
                 }
             }
             
@@ -66,18 +58,14 @@ namespace Game.Systems
                     {
                         var hit = health.processedDamages[i];
 
-                        if (hit.vfxDefinition == null)
+                        if (hit.data is IEntityDefinition vfxDefinition)
                         {
-                            continue;
+                            var hitVfxEntity = world.CreateEntity(vfxDefinition);
+                            ref var hitVfxPosition = ref world.GetComponent<PositionComponent>(hitVfxEntity);
+
+                            hitVfxPosition.value = hitAttachPoint.position;
+                            hitVfxPosition.value.z -= 0.01f;
                         }
-
-                        var hitVfxEntity = world.CreateEntity(hit.vfxDefinition);
-                        ref var hitVfxPosition = ref world.GetComponent<PositionComponent>(hitVfxEntity);
-
-                        hitVfxPosition.value = hitAttachPoint.position;
-                        // hitVfxPosition.value.x += UnityEngine.Random.Range(-hitBox.hurt.size.x, hitBox.hurt.size.x) * 0.5f;
-                        // hitVfxPosition.value.y += UnityEngine.Random.Range(0, hitBox.hurt.size.y);
-                        hitVfxPosition.value.z -= 0.01f;
                     }
                 }
 
