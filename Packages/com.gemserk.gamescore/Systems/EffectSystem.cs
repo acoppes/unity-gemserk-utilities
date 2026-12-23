@@ -280,7 +280,6 @@ namespace Game.Systems
                 {
                     value = value * valueMultiplier * playerDamageMult,
                     position = position,
-                    knockback = false,
                     source = source,
                     player = player
                 });

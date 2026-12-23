@@ -53,7 +53,6 @@ namespace Game.Triggers
                 {
                     value = damage,
                     position = position,
-                    knockback = false,
                     source = Entity.NullEntity,
                     vfxDefinition = null,
                     player = player

@@ -31,7 +31,6 @@ namespace Game.Controllers
             {
                 healthComponent.damages.Add(new HealthChangeData()
                 {
-                    knockback = false,
                     position = Vector3.zero,
                     source = entity,
                     value = healthComponent.current

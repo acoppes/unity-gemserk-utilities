@@ -143,11 +143,9 @@ namespace Game.Components
         public float value;
         public Vector3 position;
         public int player;
-        
         public Entity source;
-
-        // old
-        public bool knockback;
+        
+        
         public IEntityDefinition vfxDefinition;
     }
 
