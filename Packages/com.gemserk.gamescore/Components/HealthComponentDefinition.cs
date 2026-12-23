@@ -56,6 +56,8 @@ namespace Game.Components
         public object data;
 
         public DamageType damageType;
+
+        public DamageType GetDamageType() => damageType == 0 ? DamageType.DamageType0 : damageType;
     }
 
     public struct HealthPlayerTeamDamageMultiplier

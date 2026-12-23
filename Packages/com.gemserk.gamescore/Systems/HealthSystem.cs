@@ -35,7 +35,7 @@ namespace Game.Systems
             healthChange.value *= teamDamageMultiplier;
 
             // if not valid type, ignore damage
-            if (!health.validDamageTypeMask.HasDamageFlag(healthChange.damageType))
+            if (!health.validDamageTypeMask.HasDamageFlag(healthChange.GetDamageType()))
             {
                 healthChange.value = 0;
             }
