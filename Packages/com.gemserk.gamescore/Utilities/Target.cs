@@ -17,7 +17,6 @@ namespace Game.Utilities
         TargetType5 = 1 << 5,
         TargetType6 = 1 << 6,
         TargetType7 = 1 << 7,
-        
         Everything = -1
     }
     

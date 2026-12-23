@@ -337,5 +337,40 @@ namespace Game.Editor.Tests
             world.FixedUpdate();
             Assert.AreEqual(55f, e.Get<HealthComponent>().current, 0.01f);
         }
+        
+        [Test]
+        public void DamageResult_ValidDamageTypes()
+        {
+            var health = new HealthComponent
+            {
+                total = 50,
+                current = 50,
+                validDamageTypeMask = DamageType.DamageType0 | DamageType.DamageType1
+            };
+
+            HealthSystem.ProcessDamage(ref health, new HealthChangeData()
+            {
+                value = 10,
+                damageType = 0
+            });
+            
+            Assert.AreEqual(40, health.current, 0.1f);
+            
+            HealthSystem.ProcessDamage(ref health, new HealthChangeData()
+            {
+                value = 10,
+                damageType = DamageType.DamageType0
+            });
+            
+            Assert.AreEqual(30, health.current, 0.1f);
+            
+            HealthSystem.ProcessDamage(ref health, new HealthChangeData()
+            {
+                value = 10,
+                damageType = DamageType.DamageType2
+            });
+            
+            Assert.AreEqual(30, health.current, 0.1f);
+        }
     }
 }

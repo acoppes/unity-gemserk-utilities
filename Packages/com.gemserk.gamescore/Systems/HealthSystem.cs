@@ -33,6 +33,12 @@ namespace Game.Systems
             var resistanceMultiplier = Mathf.Clamp01(1f - health.damageResistance);
             healthChange.value *= resistanceMultiplier;
             healthChange.value *= teamDamageMultiplier;
+
+            // if not valid type, ignore damage
+            if (!health.validDamageTypeMask.HasDamageFlag(healthChange.damageType))
+            {
+                healthChange.value = 0;
+            }
             
             health.current -= healthChange.value;
             

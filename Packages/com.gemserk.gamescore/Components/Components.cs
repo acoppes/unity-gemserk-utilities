@@ -3,10 +3,7 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using Game.Controllers;
 using Game.Definitions;
-using Game.Models;
 using Gemserk.Leopotam.Ecs;
-using Gemserk.Leopotam.Ecs.Events;
-using Gemserk.Utilities;
 using UnityEngine;
 using UnityEngine.Assertions;
 using UnityEngine.InputSystem;
@@ -136,121 +133,6 @@ namespace Game.Components
         
         public bool currentFrameHit;
         // public float cancellationTime;
-    }
-
-    public struct HealthChangeData
-    {
-        public float value;
-        public Vector3 position;
-        public int player;
-        public Entity source;
-
-        public object data;
-     }
-
-    public struct HealthPlayerTeamDamageMultiplier
-    {
-        public float alliedDamageMultiplier;
-        public float enemyDamageMultiplier;
-    }
-
-    public struct HealthComponent : IEntityComponent
-    {
-        [Flags]
-        public enum AliveType
-        {
-            None = 0,
-            Alive = 1 << 1,
-            Death = 1 << 2
-        }
-        
-        public float total;
-        public float current;
-
-        public float damageResistance;
-
-        public float timeSinceLastHit;
-        public float timeSinceLastChange;
-        public float timeInFullHealth;
-
-        public Cooldown temporaryInvulnerability;
-        
-        public int invulnerableCount;
-        public bool invulnerable => invulnerableCount > 0;
-
-        public AliveType previousAliveState;
-        
-        public AliveType aliveType
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            get => current > 0 ? AliveType.Alive : AliveType.Death;
-        }
-
-        public bool wasKilledLastFrame
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            get => previousAliveState == AliveType.Alive && aliveType == AliveType.Death;
-        }
-
-        public bool autoDestroyOnDeath;
-        public bool autoDisableOnDeath;
-
-        public bool triggerForceDeath;
-        
-        // public bool IsFull() => Mathf.Approximately(current, total);
-
-        private const float MinHealthDiff = 0.01f;
-
-        public bool IsFull() => Mathf.Abs(total - current) < MinHealthDiff;
-
-        public float factor
-        {
-            get => current / total;
-            set => current = total * value;
-        }
-
-        // public bool interrumpible;
-        
-        public List<HealthChangeData> damages;
-        public List<HealthChangeData> processedDamages;
-        
-        public List<HealthChangeData> healEffects;
-        public List<HealthChangeData> processedHealEffects;
-    }
-
-    public struct HealthDamageNumberComponent : IEntityComponent
-    {
-        public float minToShow;
-        public float current;
-    }
-
-    public struct HealthStateChangedEvent : IEventComponent
-    {
-        public bool wasKilled;
-    }
-
-    // public struct HealthAliveStateControllerEvent : IEntityComponent
-    // {
-    //     
-    // }
-    
-    public interface IHealthStateChanged : IControllerEvent
-    {
-        void OnHealthStateChanged(World world, Entity entity);
-    }
-
-    public struct HealthBarComponent : IEntityComponent
-    {
-        public HealthBarModel instance;
-        public Vector3 offset;
-        public int size;
-        // public bool disabled;
-
-        public int player;
-        public Vector3 position;
-        public float factor;
-        public bool visible;
-        public bool highlighted;
     }
     
     public struct ActiveControllerComponent : IEntityComponent
