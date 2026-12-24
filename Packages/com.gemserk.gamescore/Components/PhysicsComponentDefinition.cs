@@ -5,6 +5,7 @@ using Game.Utilities;
 using Gemserk.Leopotam.Ecs;
 using MyBox;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace Game.Components
 {
@@ -205,7 +206,7 @@ namespace Game.Components
 
         public bool disableContactsCalculations;
 
-        public bool autoSyncEnable;
+        [FormerlySerializedAs("autoSyncEnable")] public bool autoSyncEntityEnabled;
 
         public override void Apply(World world, Entity entity)
         {
@@ -275,7 +276,7 @@ namespace Game.Components
                 }
             }
 
-            if (autoSyncEnable)
+            if (autoSyncEntityEnabled)
             {
                 entity.Add(new PhysicsEnablerComponent());
             }
