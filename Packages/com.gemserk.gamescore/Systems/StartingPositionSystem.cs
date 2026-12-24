@@ -1,7 +1,6 @@
 ﻿using Game.Components;
 using Gemserk.Leopotam.Ecs;
 using Gemserk.Leopotam.Ecs.Components;
-using Gemserk.Leopotam.Ecs.Events;
 using Leopotam.EcsLite;
 using Leopotam.EcsLite.Di;
 using MyBox;
