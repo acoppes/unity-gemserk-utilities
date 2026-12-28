@@ -12,13 +12,12 @@ namespace Game.Systems
     {
         public static bool DebugLogConfiguration;
         
-        readonly EcsFilterInject<Inc<ConfigurationComponent, ConfigurationReconfiguredEvent>, Exc<DisabledComponent>> reconfigureFilter = default;
-        readonly EcsFilterInject<Inc<ConfigurationComponent>, Exc<ConfigurationReconfiguredEvent, DisabledComponent>> pendingFilterCheck = default;
+        readonly EcsFilterInject<Inc<ConfigurationComponent, ConfigurationReconfiguredEvent>> reconfigureFilter = default;
+        readonly EcsFilterInject<Inc<ConfigurationComponent>, Exc<ConfigurationReconfiguredEvent>> pendingFilterCheck = default;
         
-        readonly EcsFilterInject<Inc<ConfigurationComponent, HealthComponent, ConfigurationReconfiguredEvent>, Exc<DisabledComponent>> healthFilter = default;
-        readonly EcsFilterInject<Inc<ConfigurationComponent, AbilitiesComponent, ConfigurationReconfiguredEvent>, Exc<DisabledComponent>> abilitiesFilter = default;
-        readonly EcsFilterInject<Inc<EffectsComponent, ConfigurationComponent, ConfigurationReconfiguredEvent>, 
-            Exc<DisabledComponent>> effectsConfigFilter = default;
+        readonly EcsFilterInject<Inc<ConfigurationComponent, HealthComponent, ConfigurationReconfiguredEvent>> healthFilter = default;
+        readonly EcsFilterInject<Inc<ConfigurationComponent, AbilitiesComponent, ConfigurationReconfiguredEvent>> abilitiesFilter = default;
+        readonly EcsFilterInject<Inc<EffectsComponent, ConfigurationComponent, ConfigurationReconfiguredEvent>> effectsConfigFilter = default;
 
         private const string HealthConfigurationKey = "_health";
         private const string AbilitiesConfigurationKey = "_abilities";
