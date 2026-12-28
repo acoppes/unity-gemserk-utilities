@@ -117,7 +117,6 @@ namespace Game.Components
         public float damageResistance;
 
         public float timeSinceLastHit;
-        public float timeSinceLastChange;
         public float timeInFullHealth;
 
         public Cooldown temporaryInvulnerability;
@@ -210,7 +209,6 @@ namespace Game.Components
                 healEffects = new List<HealthChangeData>(),
                 processedHealEffects = new List<HealthChangeData>(),
                 timeSinceLastHit = Mathf.Infinity,
-                timeSinceLastChange = Mathf.Infinity,
                 invulnerableCount = startsInvulnerable ? 1 : 0,
                 validDamageTypeMask = validDamageTypeMask
             });
