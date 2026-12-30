@@ -68,17 +68,19 @@ namespace Game.Systems
             
             foreach (var e1 in effectsIdentifiersFilter.Value)
             {
-                ref var id1 = ref effectsIdentifiersFilter.Pools.Inc2.Get(e1);
-
                 if (!EntitiesToDestroy.Contains(e1))
                 {
+                    ref var effect1 = ref effectsIdentifiersFilter.Pools.Inc1.Get(e1);
+                    ref var id1 = ref effectsIdentifiersFilter.Pools.Inc2.Get(e1);
+                    
                     foreach (var e2 in effectsIdentifiersFilter.Value)
                     {
+                        ref var effect2 = ref effectsIdentifiersFilter.Pools.Inc1.Get(e2);
                         ref var id2 = ref effectsIdentifiersFilter.Pools.Inc2.Get(e2);
-                        if (id1.id == id2.id && e1 != e2)
+                        
+                        if (id1.id == id2.id && e1 != e2 && effect1.target == effect2.target)
                         {
                             EntitiesToDestroy.Add(e2);
-                            // world.DestroyEntity(world.GetEntity(e2));
                         }
                     }
                 }

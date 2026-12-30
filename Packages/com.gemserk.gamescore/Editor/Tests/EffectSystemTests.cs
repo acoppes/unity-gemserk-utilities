@@ -253,5 +253,45 @@ namespace Game.Editor.Tests
             
             Assert.That(effectsFilter.GetEntitiesCount(), Is.EqualTo(1));
         }
+        
+        [Test]
+        public void Test_DontAutodestroy_SameIdEffects_DifferentTargets()
+        {
+            var t1 = new Target();
+            var t2 = new Target();
+
+            world.CreateEntity(null, null, (e) =>
+            {
+                e.Add(new EffectsComponent()
+                {
+                    target = t1,
+                    effects = new List<Effect>()
+                });
+                e.Add(new EffectIdentifierComponent()
+                {
+                    id = 1
+                });
+            });
+            
+            world.CreateEntity(null, null, (e) =>
+            {
+                e.Add(new EffectsComponent()
+                {
+                    target = t2,
+                    effects = new List<Effect>()
+                });
+                e.Add(new EffectIdentifierComponent()
+                {
+                    id = 1
+                });
+            });
+            
+            var effectsFilter = world.GetFilter<EffectsComponent>().End();
+            Assert.That(effectsFilter.GetEntitiesCount(), Is.EqualTo(2));
+            
+            world.FixedUpdate();
+            
+            Assert.That(effectsFilter.GetEntitiesCount(), Is.EqualTo(2));
+        }
     }
 }
