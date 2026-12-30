@@ -18,6 +18,8 @@ namespace Game.Systems
         readonly EcsFilterInject<Inc<EffectsComponent, PlayerComponent>, Exc<DisabledComponent>> effectsPlayerFilter = default;
         
         readonly EcsFilterInject<Inc<EffectsComponent>, Exc<DisabledComponent>> effectsFilter = default;
+        readonly EcsFilterInject<Inc<EffectsComponent, EffectIdentifierComponent>, Exc<DisabledComponent>> effectsIdentifiersFilter = default;
+        
         readonly EcsFilterInject<Inc<EffectsComponent, DestroyableComponent>, Exc<DisabledComponent>> destroyableEffectsFilter = default;
         
         readonly EcsFilterInject<Inc<AreaEffectComponent, LookingDirection>, Exc<DisabledComponent>> areaEffectDirectionFilter = default;
@@ -25,6 +27,7 @@ namespace Game.Systems
         readonly EcsFilterInject<Inc<AreaEffectComponent, DestroyableComponent>, Exc<DisabledComponent>> destroyableAreaEffects = default;
         
         private static readonly List<Target> Targets = new List<Target>();
+        private static readonly HashSet<int> EntitiesToDestroy = new HashSet<int>();
 
         public static readonly float[] DamagePerTeam = new float[PlayerComponent.MaxPlayers];
         
@@ -59,6 +62,31 @@ namespace Game.Systems
                 ref var effects = ref effectsPlayerFilter.Pools.Inc1.Get(e);
                 var player = effectsPlayerFilter.Pools.Inc2.Get(e);
                 effects.player = player.player;
+            }
+
+            EntitiesToDestroy.Clear();
+            
+            foreach (var e1 in effectsIdentifiersFilter.Value)
+            {
+                ref var id1 = ref effectsIdentifiersFilter.Pools.Inc2.Get(e1);
+
+                if (!EntitiesToDestroy.Contains(e1))
+                {
+                    foreach (var e2 in effectsIdentifiersFilter.Value)
+                    {
+                        ref var id2 = ref effectsIdentifiersFilter.Pools.Inc2.Get(e2);
+                        if (id1.id == id2.id && e1 != e2)
+                        {
+                            EntitiesToDestroy.Add(e2);
+                            // world.DestroyEntity(world.GetEntity(e2));
+                        }
+                    }
+                }
+            }
+
+            foreach (var e in EntitiesToDestroy)
+            {
+                world.DestroyEntity(world.GetEntity(e));
             }
 
             foreach (var e in effectsFilter.Value)
@@ -97,18 +125,11 @@ namespace Game.Systems
                 
                 foreach (var effect in effects.effects)
                 {
-                    // var modifiedEffect = effect;
-                    // modifiedEffect.value = effect.value * effects.factor;
-                    
                     if (effect.targetType == Effect.TargetType.Target)
                     {
                         if (effects.target != null && effects.target.entity.Exists())
                         {
-                            // ApplyDamageEffect(effects.target.entity, effects.source, modifiedEffect, position.value);
-                            // ApplyEffect(effects.factor, effects.valueMultiplier, effects.target, effects.source, effect, effects.position, effects.player);
                             ApplyEffect(effects, effects.target, effects.source, effect);
-
-                            // ApplyEffect(effects.factor, effects.target, effects.source, effect, effects.target.position, player.player);
                         }
                     }
 
@@ -116,53 +137,9 @@ namespace Game.Systems
                     {
                         if (effects.source.Exists())
                         {
-                            // ApplyDamageEffect(effects.source, effects.source, modifiedEffect, position.value);
-                            // ApplyEffect(effects.factor, effects.valueMultiplier, effects.source.Get<TargetComponent>().target, effects.source, effect, effects.position, effects.player);
                             ApplyEffect(effects, effects.source.Get<TargetComponent>().target, effects.source, effect);
-                            // var target = effects.source.Get<TargetComponent>().target;
-                            // ApplyEffect(effects.factor, target, effects.source, effect, target.position, player.player);
                         }
                     }
-
-                    // if (effect.targetType == Effect.TargetType.TargetsFromTargeting)
-                    // {
-                    //     if (position.type == 0)
-                    //     {
-                    //         var normal = Quaternion.Euler(-45, 0, 0) * Vector3.up;
-                    //
-                    //         D.raw(new Shape.Circle(GamePerspective.ConvertFromWorld(position.value), normal,
-                    //             Vector3.right, effect.targeting.targetingFilter.range.Max), Color.red, 1f);
-                    //     }
-                    //     else if (position.type == 1)
-                    //     {
-                    //         D.raw(new Shape.Circle(position.value, Quaternion.identity, 
-                    //             effect.targeting.targetingFilter.range.Max), Color.red, 1f);
-                    //     }
-                    //     
-                    //     world.GetTargets(new RuntimeTargetingParameters()
-                    //     {
-                    //         alliedPlayersBitmask = player.GetAlliedPlayers(),
-                    //         position = position.value,
-                    //         direction = new Vector3(1, 0, 0),
-                    //         filter = effect.targeting.targetingFilter
-                    //     }, targets);
-                    //
-                    //     foreach (var target in targets)
-                    //     {
-                    //         ApplyEffect(effect.factor, target, effects.source, effect, position.value);
-                    //         
-                    //         // if(effect.type == Effect.EffectType.Damage)
-                    //         // {
-                    //         //     ApplyDamageEffect(target.entity, effects.source, modifiedEffect, position.value);
-                    //         // } else if(effect.type == Effect.EffectType.AreaDamage)
-                    //         // {
-                    //         //     ApplyAreaDamageEffect(modifiedEffect.targeting.targetingFilter.maxRangeSqr, target, effects.source, modifiedEffect, position.value);
-                    //         // }
-                    //     }
-                    //     
-                    //     targets.Clear();
-                    // }
-
                 }
             }
             
@@ -240,19 +217,6 @@ namespace Game.Systems
                 destroyable.destroy = true;
             }
         }
-
-        // [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        // public static void ApplyDamageEffect(Entity target, Entity source, Effect effect, Vector3 position)
-        // {
-        //     ref var health = ref target.Get<HealthComponent>();
-        //     health.damages.Add(new DamageData()
-        //     {
-        //         value = Random.Range(effect.minValue, effect.maxValue),
-        //         position = position,
-        //         knockback = false,
-        //         source = source
-        //     });
-        // }
         
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         // public static void ApplyEffect(float factor, float valueMultiplier, Target target, Entity source, Effect effect, Vector3 position, int player)

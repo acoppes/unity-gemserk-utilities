@@ -214,5 +214,44 @@ namespace Game.Editor.Tests
             // Assert.That(damageable.Get<HealthComponent>().damages.Count, Is.EqualTo(1));
             // Assert.That(damageable.Get<HealthComponent>().damages[0].value, Is.EqualTo(20));
         }
+        
+        [Test]
+        public void Test_Autodestroy_DuplicatedEffects_SameTarget()
+        {
+            var t1 = new Target();
+
+            world.CreateEntity(null, null, (e) =>
+            {
+                e.Add(new EffectsComponent()
+                {
+                    target = t1,
+                    effects = new List<Effect>()
+                });
+                e.Add(new EffectIdentifierComponent()
+                {
+                    id = 1
+                });
+            });
+            
+            world.CreateEntity(null, null, (e) =>
+            {
+                e.Add(new EffectsComponent()
+                {
+                    target = t1,
+                    effects = new List<Effect>()
+                });
+                e.Add(new EffectIdentifierComponent()
+                {
+                    id = 1
+                });
+            });
+            
+            var effectsFilter = world.GetFilter<EffectsComponent>().End();
+            Assert.That(effectsFilter.GetEntitiesCount(), Is.EqualTo(2));
+            
+            world.FixedUpdate();
+            
+            Assert.That(effectsFilter.GetEntitiesCount(), Is.EqualTo(1));
+        }
     }
 }

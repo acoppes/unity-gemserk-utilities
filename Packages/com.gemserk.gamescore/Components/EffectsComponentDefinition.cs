@@ -80,6 +80,15 @@ namespace Game.Components
         public Vector3 position;
         public Vector3 direction;
         public int player;
+        
+        private static ulong _lastId;
+        
+        public static ulong GetId() => _lastId++;
+    }
+
+    public struct EffectIdentifierComponent : IEntityComponent
+    {
+        public ulong id;
     }
     
     public class EffectsComponentDefinition : ComponentDefinitionBase
