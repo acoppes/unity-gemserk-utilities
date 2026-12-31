@@ -69,10 +69,8 @@ namespace Game.Systems
                         {
                             prefab = null,
                             gameObject = gameObjectComponent.gameObject,
-                            contacts = new List<ContactPoint2D>(),
                             transform = gameObjectComponent.gameObject.transform,
                             body = body,
-                            disableContactsCalculations = true,
                             colliders = new List<Collider2D>()
                         });
 

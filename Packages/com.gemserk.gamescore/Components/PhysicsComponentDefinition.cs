@@ -100,6 +100,11 @@ namespace Game.Components
 #endif
         }
     }
+
+    public struct Physics2dContactsComponent : IEntityComponent
+    {
+        public List<ContactPoint2D> contacts;
+    }
     
     public struct Physics2dComponent : IEntityComponent
     {
@@ -130,12 +135,7 @@ namespace Game.Components
         
         public PhysicsComponent.ColliderType colliderType;
         
-        // public List<Collision2D> collisions;
-        public List<ContactPoint2D> contacts;
-
         public bool disableCollisions;
-
-        public bool disableContactsCalculations;
 
         public Vector2 velocity
         {
@@ -202,9 +202,7 @@ namespace Game.Components
         public PhysicsComponent.ColliderType colliderType = PhysicsComponent.ColliderType.CollideWithDynamicObstacles |
                                                             PhysicsComponent.ColliderType.CollideWithStaticObstacles;
 
-        // public RigidbodyConstraints rigidbodyConstraints;
-
-        public bool disableContactsCalculations;
+        public bool calculateContacts;
 
         [FormerlySerializedAs("autoSyncEnable")] public bool autoSyncEntityEnabled;
 
@@ -250,10 +248,16 @@ namespace Game.Components
                     {
                         prefab = prefab,
                         syncType = defaultSyncType,
-                        contacts = new List<ContactPoint2D>(),
                         colliders = new List<Collider2D>(), 
-                        disableContactsCalculations = disableContactsCalculations
                     });
+
+                    if (calculateContacts)
+                    {
+                        entity.Add(new Physics2dContactsComponent()
+                        {
+                            contacts = new List<ContactPoint2D>()
+                        });
+                    }
                 }
                 else
                 {
@@ -268,11 +272,17 @@ namespace Game.Components
                         syncType = defaultSyncType,
                         colliderType = colliderType,
                         center = center,
-                        contacts = new List<ContactPoint2D>(),
                         colliders = new List<Collider2D>(),
-                        startingBodyType = startingBodyType,
-                        disableContactsCalculations = disableContactsCalculations
+                        startingBodyType = startingBodyType
                     });
+                    
+                    if (calculateContacts)
+                    {
+                        entity.Add(new Physics2dContactsComponent()
+                        {
+                            contacts = new List<ContactPoint2D>()
+                        });
+                    }
                 }
             }
 

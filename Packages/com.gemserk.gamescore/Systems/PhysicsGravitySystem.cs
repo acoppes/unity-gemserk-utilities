@@ -10,7 +10,7 @@ namespace Game.Systems
     public class PhysicsGravitySystem : BaseSystem, IEcsRunSystem, IEcsInitSystem
     {
         readonly EcsFilterInject<Inc<GravityComponent, PhysicsComponent>, Exc<DisabledComponent>> physicsFilter = default;
-        readonly EcsFilterInject<Inc<GravityComponent, Physics2dComponent>, Exc<DisabledComponent>> physics2dFilter = default;
+        readonly EcsFilterInject<Inc<GravityComponent, Physics2dComponent, Physics2dContactsComponent>, Exc<DisabledComponent>> physics2dFilter = default;
         
         public static Vector3 gravity = new Vector3(0, -9.81f, 0);
 
@@ -105,11 +105,12 @@ namespace Game.Systems
             foreach (var entity in physics2dFilter.Value)
             {
                 ref var gravityComponent = ref physics2dFilter.Pools.Inc1.Get(entity);
-                ref var physics2dComponent = ref physics2dFilter.Pools.Inc2.Get(entity);
+                ref var physics = ref physics2dFilter.Pools.Inc2.Get(entity);
+                ref var contacts = ref physics2dFilter.Pools.Inc3.Get(entity);
 
                 gravityComponent.inContactWithGround = false;
 
-                if (physics2dComponent.isStatic)
+                if (physics.isStatic)
                 {
                     continue;
                 }
@@ -121,7 +122,7 @@ namespace Game.Systems
                 
                 ContactPoint2D groundContact = default;
 
-                foreach (var contactPoint in physics2dComponent.contacts)
+                foreach (var contactPoint in contacts.contacts)
                 {
                     var dot = Vector3.Dot(fallDirection, contactPoint.normal);
                     // should be in the opposite direction
@@ -144,18 +145,18 @@ namespace Game.Systems
                 
                 if (!gravityComponent.disabled)
                 {
-                    physics2dComponent.body.gravityScale = gravityComponent.scale;
+                    physics.body.gravityScale = gravityComponent.scale;
                     
                     // physics2dComponent.body.AddForce(gravity * gravityComponent.scale, ForceMode2D.Force);
                     
                     if (gravityComponent.inContactWithGround)
                     {
-                        physics2dComponent.body.position = physics2dComponent.body.position.SetY(groundContact.point.y);
+                        physics.body.position = physics.body.position.SetY(groundContact.point.y);
                     }
                 }
                 else
                 {
-                    physics2dComponent.body.gravityScale = 0;
+                    physics.body.gravityScale = 0;
                 }
             }
         }

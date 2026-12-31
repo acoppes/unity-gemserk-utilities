@@ -239,7 +239,14 @@ namespace Game.Systems
                 }
                 
                 physics2dComponent.collisionsEventsDelegate = null;
-                physics2dComponent.contacts.Clear();
+                
+                if (entity.Has<Physics2dContactsComponent>())
+                {
+                    if (entity.Get<Physics2dContactsComponent>().contacts != null)
+                    {
+                        entity.Get<Physics2dContactsComponent>().contacts.Clear();
+                    }
+                }
                 
                 if (physics2dComponent.gameObject)
                 {
